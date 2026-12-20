@@ -1,4 +1,6 @@
 
+import os  # used to create the upload folder if it doesn't exist yet
+
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -59,7 +61,10 @@ def process_document(path):
         context = ""
         docs = vector_db.similarity_search(query=query, k=3)
         for doc in docs:
-            context = doc.page_content + "\n\n"
+            # "+=" ADDS each chunk to the text we already have.
+            # (A plain "=" would overwrite it on every loop, so the agent
+            # would only ever see the LAST chunk instead of all k=3.)
+            context += doc.page_content + "\n\n"
 
         return context
 
@@ -89,6 +94,10 @@ if not st.session_state.document_uploaded:
     if uploaded:
         with st.spinner("Processing..."):
             path = "./doc_files/"
+            # Make sure the folder exists before saving files into it,
+            # otherwise open() below crashes with FileNotFoundError.
+            # exist_ok=True -> no error if the folder is already there.
+            os.makedirs(path, exist_ok=True)
             for file in uploaded:
                 with open(path + file.name, "wb") as f:
                     f.write(file.getvalue())

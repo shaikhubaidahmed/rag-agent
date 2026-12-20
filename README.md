@@ -32,7 +32,7 @@ It's built with **LangChain** using an *agentic* RAG approach: the LLM is an age
                            Answer
 ```
 
-1. **Upload**: you pick PDF files in the browser (`st.file_uploader`). They are saved to `./doc_files/`.
+1. **Upload**: you pick PDF files in the browser (`st.file_uploader`). They are saved to `./doc_files/`, which the app creates if it's missing.
 2. **Load**: `PyPDFDirectoryLoader` reads every PDF in that folder and gives back one document per page.
 3. **Split**: `RecursiveCharacterTextSplitter` cuts the pages into chunks of about 1000 characters, with a 200-character overlap so a sentence that falls on a boundary isn't lost.
 4. **Embed**: each chunk becomes a vector (a list of numbers that captures its meaning) using OpenAI's `text-embedding-3-large`.
@@ -87,15 +87,7 @@ Then open `.env` and fill in:
 | `OPENAI_API_KEY` | Embeddings (paid, billed per token) | https://platform.openai.com/api-keys |
 | `GROQ_API_KEY` | The LLM that runs the agent (free tier) | https://console.groq.com/keys |
 
-### 4. Create the upload folder
-
-The app saves uploaded PDFs to `./doc_files/`, so that folder has to exist:
-
-```bash
-mkdir doc_files
-```
-
-### 5. Run the app
+### 4. Run the app
 
 ```bash
 streamlit run rag_agent.py
