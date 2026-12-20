@@ -1,0 +1,17 @@
+# Secrets: never push your real API keys
+.env
+
+# PDFs uploaded through the app are saved here at runtime
+doc_files/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
